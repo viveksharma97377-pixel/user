@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h3>Username:</h3>
+<!-- This shows the heading "Username:" -->
+
+<input id="user" oninput="colorUser()" style="font-size:22px;">
+<!-- Input box for username
+     id="user" → JavaScript can access it
+     oninput="colorUser()" → Whenever you type, function runs
+     style → increases text size -->
+
+<div id="userOut" style="font-size:22px; margin-top:5px;"></div>
+<!-- This empty div will display the colored username output -->
+
+<h3>Password:</h3>
+<!-- Heading for password -->
+
+<input id="pass" type="password" oninput="checkPass()" style="font-size:22px;">
+<!-- Password box
+     type="password" hides typed characters
+     oninput="checkPass()" runs checking function -->
+
+<div id="passOut" style="font-size:18px; margin-top:5px; color:#444;"></div>
+<!-- This shows how many uppercase/lowercase in the password -->
+
+<script>
+/* Username color function */
+function colorUser() {
+  
+  let text = document.getElementById("user").value;
+  // Store username text typed by user
+
+  let result = "";
+  // Empty string to add colored characters
+
+  for (let c of text) {
+  // Loop character-by-character through username
+
+    if (c >= 'A' && c <= 'Z')
+    // If character is uppercase:
+
+      result += "<span style='color:green'>" + c + "</span>";
+      // Make uppercase green
+
+    else if (c >= 'a' && c <= 'z')
+    // If character is lowercase:
+
+      result += "<span style='color:red'>" + c + "</span>";
+      // Make lowercase red
+
+    else
+      result += c; 
+      // For numbers/symbols, show normally
+
+  }
+
+  document.getElementById("userOut").innerHTML = result;
+  // Show colored username inside userOut div
+}
+
+/* Password checker (password stays hidden) */
+function checkPass() {
+
+  let text = document.getElementById("pass").value;
+  // Get password (still hidden)
+
+  let upper = 0;
+  // Count uppercase letters
+
+  let lower = 0;
+  // Count lowercase letters
+
+  for (let c of text) {
+  // Loop through password characters
+
+    if (c >= 'A' && c <= 'Z') upper++;
+    // If uppercase → count +1
+
+    else if (c >= 'a' && c <= 'z') lower++;
+    // If lowercase → count +1
+  }
+
+  document.getElementById("passOut").innerHTML =
+    "Uppercase: <span style='color:green'>" + upper +
+    "</span> | Lowercase: <span style='color:red'>" + lower + "</span>";
+  // Show uppercase and lowercase count in color
+}
+
+</script>
+
+</body>
+</html>
